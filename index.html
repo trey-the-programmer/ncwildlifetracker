@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wildlife Identifier</title>
+<meta name="claude:search" content="A phone app field guide for identifying North Carolina wildlife from tracks and scat. Search or filter wild animals, pets and farm animals by type and toe count, then open a card with to-scale track drawings, scat drawings and key identification facts. Deep forest-green header with a state outline over light paper-colored cards. Also called a tracking guide, animal sign guide or field card app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24402E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wildlife ID">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F5EF,#111611);--card:light-dark(#FFFFFF,#1B221C);--ink:light-dark(#20251F,#E6EAE2);--mute:light-dark(#566052,#A9B3A4);--line:light-dark(#D7DDD1,#2E3A30);--brand:#24402E;--accent:#E3B35B;--green:light-dark(#2F5A3D,#9CCB9F);--tile:#EDF0E8;--warn:light-dark(#F6E7DF,#3A231B);--warnink:light-dark(#5C2412,#F2C9B6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--brand);color:#F5F3EC;padding-top:max(20px,env(safe-area-inset-top))}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-bottom:20px}
+.top h1{font-size:clamp(30px,9vw,44px);text-transform:uppercase}
+.top p{margin:4px 0 0;color:#C9D6C5;font-size:16px}
+.top svg{flex:0 0 auto;width:clamp(96px,28vw,200px);height:auto}
+.top .t{flex:1}
+</style>
+<header class="top" id="home-top">
+<div class="wrap">
+<div class="t"><h1>Wildlife Identifier</h1><p>Track and Scat Guide · North Carolina</p></div>
+<svg width="220" height="87" viewBox="0 0 220 87" role="img" aria-label="Outline of North Carolina, drawn from the western mountains to the Outer Banks" style="display: block"><path d="M 2.0,50.0 L 31.6,49.7 L 39.7,47.6 L 50.2,43.7 L 82.3,45.2 L 82.3,48.5 L 85.0,55.1 L 115.9,55.7 L 143.3,83.6 L 158.0,84.5 L 159.5,78.8 L 161.7,73.4 L 167.8,66.2 L 177.6,60.2 L 183.7,59.0 L 192.5,61.1 L 197.2,58.7 L 202.1,55.1 L 206.2,49.7 L 211.9,45.2 L 217.3,43.1 L 218.0,37.7 L 217.5,31.7 L 217.3,26.3 L 215.6,21.2 L 212.6,17.3 L 210.7,12.2 L 209.9,7.7 L 208.9,3.2 L 159.2,3.5 L 107.8,3.5 L 66.7,2.0 L 61.3,9.8 L 57.6,16.7 L 49.5,17.6 L 43.6,19.7 L 38.0,21.8 L 31.9,26.3 L 22.1,32.6 L 13.5,34.1 L 9.1,36.8 L 2.7,43.1 Z" fill="#2F5A3D" stroke="#C9D6C5" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:48px}
+.search input{flex:1;border:0;background:none;font-size:16px;min-height:46px;outline:none}
+.search svg{flex:none;color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none}
+#kinds .chip{flex:1 0 auto}
+#chips .chip{min-height:36px;font-weight:500}
+.badge.dom{background:light-dark(#E8E3D3,#3A3526);color:light-dark(#4A3F22,#E6DCC0)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--brand);color:#F5F3EC;border-color:var(--brand)}
+.list{list-style:none;margin:0;padding:8px 0 0}
+.list a{display:flex;align-items:center;gap:14px;padding:10px 4px;min-height:72px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.list .th{flex:none;width:72px;height:56px;border-radius:10px;background:var(--tile);display:grid;place-items:center}
+.list b{display:block;font-size:17px;line-height:1.25}
+.list small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.list .chev{margin-left:auto;flex:none;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--warn);color:var(--warnink);margin-left:6px;vertical-align:2px}
+.empty{padding:24px 4px;color:var(--mute)}
+.count{font-size:14px;color:var(--mute);padding:8px 4px 0}
+</style>
+<main id="home">
+<div class="tools"><div class="wrap">
+<label class="search" for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search animals or signs" autocomplete="off" aria-label="Search animals"></label>
+<div class="chips" id="kinds" role="group" aria-label="Filter by type of animal"></div>
+<div class="chips" id="chips" role="group" aria-label="Filter by toe count"></div>
+</div></div>
+<div class="wrap">
+<p class="count" id="count" aria-live="polite"></p>
+<ul class="list" id="list"><li class="empty">Loading animals…</li></ul>
+</div>
+
+<style>
+.help{margin:28px 0 0;display:grid;gap:16px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+.help h2{font-size:26px;color:var(--green);text-transform:uppercase}
+.help ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.warn{background:var(--warn);color:var(--warnink);border-radius:12px;padding:14px 16px;margin:0}
+.hint{font-size:14px;color:var(--mute);margin:0}
+</style>
+<section class="wrap help">
+<div><h2>How to use it</h2>
+<ul>
+<li>Start by counting toes, then use the filters above. Three toes plus a hind toe means a bird; a hoof means deer, a hog or livestock.</li>
+<li>Pets and farm animals are included so you can rule them out. A dog’s track is the most common “coyote” sighting.</li>
+<li>Track drawings are to scale (check the bar in each box); scat drawings are approximate. Measure a print from the back of the heel pad to the front of the toes, not counting claws.</li>
+<li>Look at the trail, not just one print. How the feet land tells cat from dog and rabbit from squirrel.</li>
+<li>Sizes are typical adults. Young animals, soft mud and a running gait all change the numbers.</li>
+</ul></div>
+<p class="warn"><strong>Never touch scat with bare hands.</strong> It can carry parasites; raccoon scat is the riskiest. Photograph it next to a coin or ruler instead.</p>
+<p class="hint">Version 3 · <span id="n-animals">23</span> animals, including pets and farm animals.</p>
+<p class="hint" id="install">On your phone, use your browser's Share or menu button and choose “Add to Home Screen” to install this app.</p>
+</section>
+</main>
+
+<style>
+#detail[hidden],#home[hidden],#home-top[hidden]{display:none}
+.dtop{background:var(--brand);color:#F5F3EC;padding-top:max(8px,env(safe-area-inset-top))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px}
+.ib{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px 0 4px;border:0;background:none;color:#F5F3EC;font-weight:600;cursor:pointer;text-decoration:none;border-radius:10px}
+.dtop h1{font-size:40px;text-transform:uppercase;padding-top:4px}
+.dtop .sci{margin:2px 0 0;font-style:italic;color:#C9D6C5}
+.dtop .meta{margin:6px 0 0;padding-bottom:18px;font-size:14px;color:#C9D6C5}
+.dtop .meta .badge{margin-left:0;background:#E3B35B;color:#24402E}
+.figs{display:grid;gap:12px;padding:16px 0 4px}
+@media (min-width:640px){.figs{grid-template-columns:1fr 1fr}}
+figure{margin:0;background:var(--tile);border-radius:14px;padding:10px 12px 8px;color:#2F3A2C}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;color:#2F5A3D;font-size:15px}
+figcaption span{font-weight:400;font-size:13px;color:#4A5546}
+figure svg{width:100%;height:auto;display:block}
+dl{margin:12px 0 0;display:grid;gap:0}
+dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700;color:var(--green);font-size:14px}
+dt.c{color:light-dark(#9A3B1E,#F2A88C)}
+dd{margin:2px 0 0;font-size:16px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:20px 0 max(28px,env(safe-area-inset-bottom))}
+.pn a{display:flex;flex-direction:column;gap:2px;min-height:60px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
+.pn a small{color:var(--mute);font-size:13px}
+.pn a b{font-size:16px;line-height:1.25}
+.pn a.n{text-align:right}
+</style>
+<article id="detail" hidden>
+<header class="dtop"><div class="wrap">
+<div class="bar"><a class="ib" href="#" id="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All animals</a></div>
+<h1 id="d-name"></h1>
+<p class="sci" id="d-sci"></p>
+<p class="meta" id="d-meta"></p>
+</div></header>
+<div class="wrap">
+<div class="figs">
+<figure><figcaption>Tracks <span>to scale</span></figcaption><div id="d-tracks"></div></figure>
+<figure><figcaption>Scat <span>approximate scale</span></figcaption><div id="d-scat"></div></figure>
+</div>
+<dl id="d-rows"></dl>
+<nav class="pn" id="d-pn" aria-label="Other animals"></nav>
+</div>
+</article>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G = [['all','All'],['hoof','Hoof'],['3','3 toes + hind toe'],['4','4 toes'],['45','4 front, 5 hind'],['5','5 toes']];
+const chev = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+const K = [['all','All'],['wild','Wild'],['pet','Pets'],['farm','Farm']];
+let A = [], filt = 'all', kind = 'all', q = '', lastScroll = 0;
+try { filt = localStorage.getItem('wid-filter') || 'all'; kind = localStorage.getItem('wid-kind') || 'all'; } catch (e) {}
+if (!G.some(g => g[0] === filt)) filt = 'all';
+if (!K.some(g => g[0] === kind)) kind = 'all';
+
+function chips() {
+  $('#kinds').innerHTML = K.map(([k, t]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === kind}">${t}</button>`).join('');
+  $('#chips').innerHTML = G.map(([k, t]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === filt}">${t}</button>`).join('');
+}
+function badge(a, short) {
+  if (a.native) return '';
+  if (a.kind === 'wild') return `<span class="badge">${short ? 'Not native' : esc(a.status)}</span>`;
+  return `<span class="badge dom">${short ? (a.kind === 'pet' ? 'Pet' : 'Farm') : esc(a.status)}</span>`;
+}
+function hay(a) { return (a.name + ' ' + a.sci + ' ' + a.group + ' ' + a.rows.map(r => r[1]).join(' ')).toLowerCase(); }
+function renderList() {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const xs = A.filter(a => (filt === 'all' || a.toes === filt) && (kind === 'all' || a.kind === kind) && words.every(w => a._h.includes(w)));
+  $('#count').textContent = xs.length === A.length ? `${A.length} animals` : `${xs.length} of ${A.length} animals`;
+  $('#list').innerHTML = xs.length ? xs.map(a => `<li><a href="#${a.id}"><span class="th">${a.thumb}</span><span><b>${esc(a.name)}${badge(a, true)}</b><small>${esc(a.size)}</small></span>${chev}</a></li>`).join('')
+    : '<li class="empty">No animals match. Try another word or set the filters to All.</li>';
+}
+function show(a) {
+  const i = A.indexOf(a);
+  $('#d-name').textContent = a.name;
+  $('#d-sci').textContent = a.sci;
+  $('#d-meta').innerHTML = esc(a.group) + ' · ' + (a.native ? 'NC native' : badge(a, false));
+  $('#d-tracks').innerHTML = a.tracks;
+  $('#d-scat').innerHTML = a.scat;
+  $('#d-rows').innerHTML = a.rows.map(([k, v]) => `<div><dt${k === 'Caution' ? ' class="c"' : ''}>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const p = A[(i - 1 + A.length) % A.length], n = A[(i + 1) % A.length];
+  $('#d-pn').innerHTML = `<a href="#${p.id}"><small>Previous</small><b>${esc(p.name)}</b></a><a class="n" href="#${n.id}"><small>Next</small><b>${esc(n.name)}</b></a>`;
+  document.title = a.name + ' · Wildlife Identifier';
+}
+function route() {
+  const id = location.hash.slice(1);
+  const a = A.find(x => x.id === id);
+  const onHome = !$('#home').hidden;
+  if (a) {
+    if (onHome) lastScroll = window.scrollY;
+    show(a);
+    $('#home').hidden = $('#home-top').hidden = true;
+    $('#detail').hidden = false;
+    window.scrollTo(0, 0);
+  } else {
+    $('#detail').hidden = true;
+    $('#home').hidden = $('#home-top').hidden = false;
+    document.title = 'Wildlife Identifier';
+    if (!onHome) window.scrollTo(0, lastScroll);
+  }
+}
+$('#kinds').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  kind = b.dataset.k;
+  try { localStorage.setItem('wid-kind', kind); } catch (e) {}
+  chips(); renderList();
+});
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filt = b.dataset.k;
+  try { localStorage.setItem('wid-filter', filt); } catch (e) {}
+  chips(); renderList();
+});
+$('#q').addEventListener('input', e => { q = e.target.value; renderList(); });
+$('#back').addEventListener('click', e => { e.preventDefault(); location.hash = ''; route(); });
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => {
+  if ($('#detail').hidden || e.target.matches('input')) return;
+  const ls = $('#d-pn').querySelectorAll('a');
+  if (e.key === 'ArrowLeft' && ls[0]) location.hash = ls[0].getAttribute('href').slice(1);
+  if (e.key === 'ArrowRight' && ls[1]) location.hash = ls[1].getAttribute('href').slice(1);
+});
+chips();
+fetch('animals.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  A = d; A.forEach(a => a._h = hay(a));
+  $('#n-animals').textContent = A.length;
+  renderList(); route();
+}).catch(() => { $('#list').innerHTML = '<li class="empty">The animal data could not load. Check your connection and reload.</li>'; });
+if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('#install').hidden = true;
+try {
+  if ('serviceWorker' in navigator && window.isSecureContext && window.self === window.top) {
+    let had = !!navigator.serviceWorker.controller, done = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  }
+} catch (e) {}
+}
+</script>
+</body>
+</html>
